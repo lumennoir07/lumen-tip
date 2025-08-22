@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lumen Noir — Crypto Tip Jar</title>
+  <meta name="description" content="Tip Lumen Noir in BTC, ETH, USDT (TRC20) or SOL." />
+  <style>
+    :root{
+      --bg:#08080b; --card:#0f0f14; --text:#f7f7fb; --muted:#a7a7bb;
+      --accent:#b26bff; --accent2:#00ffc6; --edge:rgba(255,255,255,.08);
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(178,107,255,.25), transparent 60%),
+        radial-gradient(800px 500px at 90% 110%, rgba(0,255,198,.18), transparent 60%),
+        var(--bg);
+    }
+    .wrap{max-width:960px; margin-inline:auto; padding:56px 20px}
+    header{display:flex; align-items:center; gap:14px; margin-bottom:18px}
+    .logo{width:54px; height:54px; border-radius:16px; background:linear-gradient(135deg,var(--accent),#6a5cff);
+      display:grid; place-items:center; font-weight:900; letter-spacing:.5px}
+    h1{margin:0; font-size:clamp(24px,5vw,36px)}
+    p.sub{margin:.35rem 0 0; color:var(--muted)}
+    .card{margin-top:28px; background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+      border:1px solid var(--edge); border-radius:22px; padding:22px}
+    .coins{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px}
+    .tile{background:var(--card); border:1px solid var(--edge); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:12px; box-shadow: 0 10px 30px rgba(0,0,0,.25)}
+    .row{display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .tag{font-size:12px; color:#d7d7ea; padding:4px 8px; border:1px solid rgba(255,255,255,.14); border-radius:999px}
+    .addr{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; word-break:break-all; font-size:13px; color:#efeff9}
+    .btns{display:flex; gap:10px; flex-wrap:wrap}
+    a.btn, button.btn{display:inline-block; cursor:pointer; border:0; border-radius:12px; padding:10px 12px; font-weight:800; text-decoration:none}
+    a.btn.primary, button.btn.primary{color:#050507; background:linear-gradient(135deg,var(--accent2),var(--accent))}
+    button.btn.ghost{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.18)}
+    footer{margin-top:28px; color:var(--muted); font-size:13px; text-align:center}
+    .notice{background:#121224; border:1px solid rgba(255,255,255,.08); padding:14px; border-radius:14px; margin-top:18px; font-size:13px; color:#d2d6ff}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">LN</div>
+      <div>
+        <h1>Lumen Noir — Crypto Tip Jar</h1>
+        <p class="sub">Danke für deinen Support ✨ Wähle deine Coin — der Link öffnet deine Wallet‑App direkt mit der Adresse.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="coins">
+        <!-- BTC -->
+        <div class="tile">
+          <div class="row">
+            <strong>Bitcoin</strong>
+            <span class="tag">BTC</span>
+          </div>
+          <div class="addr" id="addr-btc">bc1q3w8p72l8sxsendu5rxyp4jr8s4tx89v7l50928</div>
+          <div class="btns">
+            <a class="btn primary" href="bitcoin:bc1q3w8p72l8sxsendu5rxyp4jr8s4tx89v7l50928" target="_blank" rel="noopener">Tip in BTC</a>
+            <button class="btn ghost" data-copy="#addr-btc">Copy</button>
+          </div>
+        </div>
+        <!-- ETH -->
+        <div class="tile">
+          <div class="row">
+            <strong>Ethereum</strong>
+            <span class="tag">ETH</span>
+          </div>
+          <div class="addr" id="addr-eth">0x6379a6c3a188D376B14b5fB47E7a3daaDe62343</div>
+          <div class="btns">
+            <a class="btn primary" href="ethereum:0x6379a6c3a188D376B14b5fB47E7a3daaDe62343" target="_blank" rel="noopener">Tip in ETH</a>
+            <button class="btn ghost" data-copy="#addr-eth">Copy</button>
+          </div>
+        </div>
+        <!-- USDT TRC20 (TRON) -->
+        <div class="tile">
+          <div class="row">
+            <strong>Tether (TRC20)</strong>
+            <span class="tag">USDT • TRON</span>
+          </div>
+          <div class="addr" id="addr-trc">TVSiL62gJZzQ2eUVcxUR5Ct7VqtvALLND7</div>
+          <div class="btns">
+            <a class="btn primary" href="tron:TVSiL62gJZzQ2eUVcxUR5Ct7VqtvALLND7" target="_blank" rel="noopener">Tip in USDT (TRC20)</a>
+            <button class="btn ghost" data-copy="#addr-trc">Copy</button>
+          </div>
+        </div>
+        <!-- SOL -->
+        <div class="tile">
+          <div class="row">
+            <strong>Solana</strong>
+            <span class="tag">SOL</span>
+          </div>
+          <div class="addr" id="addr-sol">CGw8vKSA56aXMNeLDM2dKk7ZtDC99ZAZfSYL8Vvgibog</div>
+          <div class="btns">
+            <a class="btn primary" href="solana:CGw8vKSA56aXMNeLDM2dKk7ZtDC99ZAZfSYL8Vvgibog" target="_blank" rel="noopener">Tip in SOL</a>
+            <button class="btn ghost" data-copy="#addr-sol">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice">⚠️ Sende nur die passende Coin auf die angegebene Chain (z. B. USDT <em>nur</em> auf TRON/TRC20). Falsch gesendete Tokens sind verloren.</div>
+    </section>
+
+    <footer>
+      <p>© Lumen Noir • With love 💜</p>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const target = document.querySelector(btn.getAttribute('data-copy'));
+        if(!target) return;
+        const text = target.textContent.trim();
+        navigator.clipboard.writeText(text).then(()=>{
+          const old = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(()=>btn.textContent = old, 1200);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
